@@ -1,0 +1,2548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Currículo Fácil A4 — Gerador Profissional (PDF e Word)</title>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --primary-light: #eff6ff;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --success: #059669;
+      --success-hover: #047857;
+      --indigo: #4338ca;
+      --indigo-hover: #3730a3;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100dvh;
+      overflow-x: clip;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+    }
+
+    /* =========================================================================
+       CABEÇALHO COMPACTO MOBILE-FIRST
+       ========================================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-title {
+      font-size: clamp(14px, 4vw, 17px);
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+
+    .save-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--success);
+      white-space: nowrap;
+    }
+
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 0.1s, background-color 0.15s;
+    }
+
+    .btn-header:active {
+      transform: scale(0.97);
+    }
+
+    .btn-example {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn-clear {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    @media (max-width: 350px) {
+      .btn-header {
+        padding: 6px 8px;
+        font-size: 11px;
+      }
+    }
+
+    /* =========================================================================
+       LAYOUT PRINCIPAL RESPONSIVO (CELULAR -> TABLET -> DESKTOP)
+       ========================================================================= */
+    .main-container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .main-container {
+        padding: 16px;
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      body {
+        padding-bottom: 24px;
+      }
+      .main-container {
+        grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+        align-items: start;
+        padding: 20px;
+      }
+    }
+
+    .editor-column,
+    .preview-column {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .panel-hidden-mobile {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .panel-hidden-mobile {
+        display: block !important;
+      }
+    }
+
+    /* =========================================================================
+       NAVEGAÇÃO DE ETAPAS (STEPPER)
+       ========================================================================= */
+    .stepper-card {
+      width: 100%;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border-soft);
+      padding: 10px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    .steps-tabs {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .steps-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .step-tab {
+      flex-shrink: 0;
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #f8fafc;
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+      transition: all 0.15s;
+    }
+
+    .step-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* =========================================================================
+       CARDS DO FORMULÁRIO E CAMPOS
+       ========================================================================= */
+    .form-card {
+      width: 100%;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border-soft);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 480px) {
+      .form-card {
+        padding: 18px;
+      }
+    }
+
+    .step-title {
+      font-size: clamp(17px, 4.5vw, 19px);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .step-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 5px;
+    }
+
+    .field-input, .field-textarea, .field-select {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      font-size: 16px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field-input:focus, .field-textarea:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+
+    .field-textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (min-width: 480px) {
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px;
+      }
+    }
+
+    /* Sub-cards */
+    .item-box {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      border-radius: 11px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .item-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .item-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-remove-item {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--danger);
+      background: var(--danger-bg);
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid #fecaca;
+      flex-shrink: 0;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Botões de Ação e Navegação */
+    .btn-add-block {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1.5px dashed #93c5fd;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .step-nav-footer {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      width: 100%;
+    }
+
+    @media (min-width: 400px) {
+      .step-nav-footer {
+        flex-direction: row;
+        gap: 10px;
+      }
+      .btn-nav-prev {
+        flex: 1;
+      }
+      .btn-nav-next {
+        flex: 2;
+      }
+    }
+
+    .btn-nav-prev {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    .btn-nav-next {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Modelos prontos de resumo */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 440px) {
+      .presets-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    .btn-preset {
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      width: 100%;
+    }
+
+    .btn-preset:active {
+      background: var(--primary-light);
+    }
+
+    /* Etapa 5: Competências */
+    .stack-input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 480px) {
+      .stack-input-row {
+        flex-direction: row;
+      }
+      .stack-input-row .field-input {
+        flex: 1;
+      }
+      .stack-input-row .btn-inline-add {
+        width: auto;
+        padding: 0 18px;
+      }
+    }
+
+    .btn-inline-add {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 99px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid #bfdbfe;
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    .skill-tag button {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      padding: 0 3px;
+      flex-shrink: 0;
+    }
+
+    .list-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      margin-top: 8px;
+      font-size: 13px;
+      min-width: 0;
+    }
+
+    .list-row-item span {
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    /* Etapa 6: Seletores de Template e Cores + Exportação */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .tpl-option {
+      padding: 11px 4px;
+      border-radius: 10px;
+      border: 2px solid var(--border-soft);
+      background: #f8fafc;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tpl-option.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 1.5px #cbd5e1;
+      transition: transform 0.15s;
+    }
+
+    .color-swatch.selected {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 2.5px #0f172a;
+    }
+
+    .export-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 9px;
+      width: 100%;
+    }
+
+    @media (min-width: 400px) {
+      .export-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    .btn-export-pdf {
+      width: 100%;
+      padding: 13px 10px;
+      border-radius: 11px;
+      background: var(--success);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-export-pdf:active {
+      background: var(--success-hover);
+    }
+
+    .btn-export-word {
+      width: 100%;
+      padding: 13px 10px;
+      border-radius: 11px;
+      background: var(--indigo);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-export-word:active {
+      background: var(--indigo-hover);
+    }
+
+    .btn-print-fallback {
+      width: 100%;
+      margin-top: 8px;
+      padding: 11px 10px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       PRÉ-VISUALIZAÇÃO DA FOLHA A4 (ESCALA RESPONSIVA SEM CORTES)
+       ========================================================================= */
+    .preview-toolbar {
+      width: 100%;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border-soft);
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preview-toolbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .a4-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .btn-back-edit {
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    @media (min-width: 960px) {
+      .btn-back-edit {
+        display: none;
+      }
+    }
+
+    .a4-viewport-box {
+      width: 100%;
+      background: #cbd5e1;
+      border-radius: var(--radius);
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: hidden;
+    }
+
+    @media (min-width: 480px) {
+      .a4-viewport-box {
+        padding: 14px;
+      }
+    }
+
+    #a4-scale-box {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Folha A4 fixa em 794px e escalada via JS para caber perfeitamente em qualquer tela */
+    #a4-sheet {
+      width: 794px !important;
+      min-width: 794px !important;
+      max-width: none !important;
+      min-height: 1123px;
+      background: #ffffff;
+      color: #1f2937;
+      padding: 46px 52px;
+      transform-origin: top left;
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .cv-header-classic {
+      border-bottom: 2.5px solid var(--cv-accent, #1e3a8a);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .cv-header-modern {
+      border-left: 6px solid var(--cv-accent, #1e3a8a);
+      padding-left: 16px;
+      margin-bottom: 20px;
+    }
+
+    .cv-header-executive {
+      text-align: center;
+      border-top: 3px solid var(--cv-accent, #1e3a8a);
+      border-bottom: 1.5px solid var(--cv-accent, #1e3a8a);
+      padding: 14px 0;
+      margin-bottom: 20px;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .cv-name {
+      font-size: 27px;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .cv-role {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--cv-accent, #1e3a8a);
+      margin-bottom: 8px;
+    }
+
+    .cv-contacts {
+      font-size: 12px;
+      color: #4b5563;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .cv-section {
+      margin-bottom: 16px;
+    }
+
+    .cv-sec-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cv-accent, #1e3a8a);
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 4px;
+      margin-bottom: 9px;
+    }
+
+    .cv-sec-title.modern-bg {
+      background: var(--cv-accent-light, #eff6ff);
+      border-bottom: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+
+    .cv-summary-text {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #374151;
+      white-space: pre-line;
+    }
+
+    .cv-exp-item {
+      margin-bottom: 12px;
+    }
+
+    .cv-exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .cv-exp-role {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .cv-exp-date {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+
+    .cv-exp-company {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--cv-accent, #1e3a8a);
+      margin-bottom: 4px;
+    }
+
+    .cv-exp-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #374151;
+      white-space: pre-line;
+    }
+
+    .cv-edu-item {
+      margin-bottom: 9px;
+    }
+
+    .cv-skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cv-skill-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #1f2937;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .cv-two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .cv-bullet-list {
+      padding-left: 16px;
+      font-size: 12px;
+      color: #374151;
+      line-height: 1.5;
+    }
+
+    /* =========================================================================
+       BARRA INFERIOR FIXA MOBILE
+       ========================================================================= */
+    .mobile-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 45;
+      background: var(--surface);
+      border-top: 1px solid var(--border-soft);
+      padding: 8px max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+      box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    @media (min-width: 960px) {
+      .mobile-bottom-bar {
+        display: none;
+      }
+    }
+
+    .btn-bottom-tab {
+      width: 100%;
+      padding: 11px 6px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-bottom-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* =========================================================================
+       NOTIFICAÇÃO TOAST E MODAL
+       ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 60;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      max-width: calc(100vw - 24px);
+      text-align: center;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-banner.success {
+      background: #065f46;
+    }
+
+    .toast-banner.error {
+      background: #991b1b;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 11px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       IMPRESSÃO NATIVA (@MEDIA PRINT -> SOMENTE FOLHA A4)
+       ========================================================================= */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      html, body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 210mm !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .app-header,
+      .editor-column,
+      .preview-toolbar,
+      .mobile-bottom-bar,
+      .toast-banner,
+      .modal-backdrop {
+        display: none !important;
+      }
+      .main-container,
+      .preview-column,
+      .a4-viewport-box {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+      }
+      #a4-scale-box {
+        width: 210mm !important;
+        height: auto !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+      }
+      #a4-sheet {
+        position: static !important;
+        transform: none !important;
+        width: 210mm !important;
+        min-width: 210mm !important;
+        min-height: 297mm !important;
+        padding: 14mm 16mm !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO COMPACTO -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div style="min-width:0;">
+          <div class="brand-title">Currículo Fácil A4</div>
+          <div class="save-status" id="save-status-text">
+            <span class="save-dot"></span>
+            <span>Salvo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-header btn-example" onclick="fillExampleData()">
+          ⚡ Exemplo
+        </button>
+        <button type="button" class="btn-header btn-clear" onclick="openClearModal()">
+          🗑️ Limpar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NOTIFICAÇÃO FLUTUANTE -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- MODAL CUSTOMIZADO PARA LIMPAR DADOS -->
+  <div id="clear-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-title">Limpar todos os dados?</div>
+      <div class="modal-desc">Isso apagará todas as informações preenchidas atualmente no currículo.</div>
+      <div class="modal-actions">
+        <button type="button" style="background:#f1f5f9;color:#0f172a;" onclick="closeClearModal()">Cancelar</button>
+        <button type="button" style="background:#dc2626;color:#ffffff;" onclick="confirmClearAll()">Sim, Limpar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main-container">
+
+    <!-- COLUNA 1: ASSISTENTE GUIADO EM 6 ETAPAS -->
+    <section id="editor-panel" class="editor-column">
+      <div class="stepper-card">
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width: 16.66%;"></div>
+        </div>
+        <div class="steps-tabs" id="steps-tabs">
+          <button type="button" class="step-tab active" data-step="1" onclick="goToStep(1)">1. Dados</button>
+          <button type="button" class="step-tab" data-step="2" onclick="goToStep(2)">2. Resumo</button>
+          <button type="button" class="step-tab" data-step="3" onclick="goToStep(3)">3. Experiência</button>
+          <button type="button" class="step-tab" data-step="4" onclick="goToStep(4)">4. Formação</button>
+          <button type="button" class="step-tab" data-step="5" onclick="goToStep(5)">5. Habilidades</button>
+          <button type="button" class="step-tab" data-step="6" onclick="goToStep(6)">6. Exportar</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 1: DADOS PESSOAIS -->
+      <div id="step-1" class="form-card step-pane">
+        <h2 class="step-title">1. Dados Pessoais</h2>
+        <p class="step-subtitle">Informações de identificação e contato no topo do currículo.</p>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-fullName">Nome Completo *</label>
+          <input type="text" id="inp-fullName" class="field-input" placeholder="Ex: Mariana Oliveira Santos" oninput="updatePersonal('fullName', this.value)" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-jobTitle">Cargo Pretendido / Objetivo *</label>
+          <input type="text" id="inp-jobTitle" class="field-input" placeholder="Ex: Analista Administrativo e Financeiro" oninput="updatePersonal('jobTitle', this.value)" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="inp-cityState">Cidade / Estado</label>
+            <input type="text" id="inp-cityState" class="field-input" placeholder="Ex: Rio de Janeiro, RJ" oninput="updatePersonal('cityState', this.value)" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inp-phone">Telefone / WhatsApp</label>
+            <input type="tel" id="inp-phone" class="field-input" placeholder="Ex: (21) 99845-3210" oninput="updatePersonal('phone', this.value)" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-email">E-mail Profissional</label>
+          <input type="email" id="inp-email" class="field-input" placeholder="Ex: mariana.santos@email.com" oninput="updatePersonal('email', this.value)" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-portfolio">LinkedIn ou Portfólio (opcional)</label>
+          <input type="text" id="inp-portfolio" class="field-input" placeholder="Ex: linkedin.com/in/marianasantos" oninput="updatePersonal('portfolio', this.value)" />
+        </div>
+
+        <div class="step-nav-footer">
+          <button type="button" class="btn-nav-next" onclick="goToStep(2)">Próximo: Resumo Profissional →</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 2: RESUMO PROFISSIONAL -->
+      <div id="step-2" class="form-card step-pane" style="display:none;">
+        <h2 class="step-title">2. Resumo Profissional</h2>
+        <p class="step-subtitle">Destaque sua experiência, principais competências e objetivos.</p>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-summary">Seu Resumo</label>
+          <textarea id="inp-summary" class="field-textarea" placeholder="Escreva um resumo objetivo de 3 a 5 linhas sobre sua trajetória..." oninput="updateSummary(this.value)"></textarea>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Modelos prontos (toque para preencher):</span>
+          <div class="presets-grid">
+            <button type="button" class="btn-preset" onclick="applySummaryPreset(0)">📋 Administrativo / Financeiro</button>
+            <button type="button" class="btn-preset" onclick="applySummaryPreset(1)">🤝 Comercial / Vendas</button>
+            <button type="button" class="btn-preset" onclick="applySummaryPreset(2)">💻 Tecnologia / TI</button>
+            <button type="button" class="btn-preset" onclick="applySummaryPreset(3)">🎓 Primeiro Emprego / Estágio</button>
+          </div>
+        </div>
+
+        <div class="step-nav-footer">
+          <button type="button" class="btn-nav-prev" onclick="goToStep(1)">← Voltar</button>
+          <button type="button" class="btn-nav-next" onclick="goToStep(3)">Próximo: Experiência →</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 3: EXPERIÊNCIA PROFISSIONAL -->
+      <div id="step-3" class="form-card step-pane" style="display:none;">
+        <h2 class="step-title">3. Experiência Profissional</h2>
+        <p class="step-subtitle">Adicione seus empregos mais recentes primeiro.</p>
+
+        <div id="experiences-list"></div>
+
+        <button type="button" class="btn-add-block" onclick="addExperience()">+ Adicionar Experiência Profissional</button>
+
+        <div class="step-nav-footer">
+          <button type="button" class="btn-nav-prev" onclick="goToStep(2)">← Voltar</button>
+          <button type="button" class="btn-nav-next" onclick="goToStep(4)">Próximo: Formação →</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 4: FORMAÇÃO ACADÊMICA -->
+      <div id="step-4" class="form-card step-pane" style="display:none;">
+        <h2 class="step-title">4. Formação Acadêmica</h2>
+        <p class="step-subtitle">Graduação, cursos técnicos ou ensino médio.</p>
+
+        <div id="education-list"></div>
+
+        <button type="button" class="btn-add-block" onclick="addEducation()">+ Adicionar Formação Acadêmica</button>
+
+        <div class="step-nav-footer">
+          <button type="button" class="btn-nav-prev" onclick="goToStep(3)">← Voltar</button>
+          <button type="button" class="btn-nav-next" onclick="goToStep(5)">Próximo: Habilidades →</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 5: HABILIDADES, IDIOMAS E CERTIFICAÇÕES -->
+      <div id="step-5" class="form-card step-pane" style="display:none;">
+        <h2 class="step-title">5. Habilidades, Idiomas e Cursos</h2>
+        <p class="step-subtitle">Palavras-chave valorizadas por recrutadores.</p>
+
+        <div class="item-box">
+          <label class="field-label" for="inp-new-skill">Competências Técnicas e Comportamentais</label>
+          <div class="stack-input-row">
+            <input type="text" id="inp-new-skill" class="field-input" placeholder="Ex: Excel Avançado, Liderança..." onkeydown="if(event.key==='Enter'){event.preventDefault();addSkill();}" />
+            <button type="button" class="btn-inline-add" onclick="addSkill()">Adicionar</button>
+          </div>
+          <div id="skills-tags" class="tags-wrap"></div>
+        </div>
+
+        <div class="item-box">
+          <label class="field-label" for="inp-new-lang">Idiomas</label>
+          <div class="field-group" style="margin-bottom:8px;">
+            <input type="text" id="inp-new-lang" class="field-input" placeholder="Ex: Inglês, Espanhol..." />
+          </div>
+          <div class="field-group" style="margin-bottom:8px;">
+            <select id="sel-lang-level" class="field-select">
+              <option value="Básico">Básico</option>
+              <option value="Intermediário" selected>Intermediário</option>
+              <option value="Avançado">Avançado</option>
+              <option value="Fluente / Nativo">Fluente / Nativo</option>
+            </select>
+          </div>
+          <button type="button" class="btn-inline-add" onclick="addLanguage()">+ Adicionar Idioma</button>
+          <div id="languages-list"></div>
+        </div>
+
+        <div class="item-box" style="margin-bottom:0;">
+          <label class="field-label" for="inp-new-cert">Cursos e Certificações Complementares</label>
+          <div class="stack-input-row">
+            <input type="text" id="inp-new-cert" class="field-input" placeholder="Ex: Power BI Completo — 40h" onkeydown="if(event.key==='Enter'){event.preventDefault();addCertification();}" />
+            <button type="button" class="btn-inline-add" onclick="addCertification()">Adicionar</button>
+          </div>
+          <div id="certifications-list"></div>
+        </div>
+
+        <div class="step-nav-footer">
+          <button type="button" class="btn-nav-prev" onclick="goToStep(4)">← Voltar</button>
+          <button type="button" class="btn-nav-next" onclick="goToStep(6)">Próximo: Visual & Exportar →</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 6: VISUAL & EXPORTAR -->
+      <div id="step-6" class="form-card step-pane" style="display:none;">
+        <h2 class="step-title">6. Visual & Exportar Arquivo</h2>
+        <p class="step-subtitle">Escolha o estilo visual e baixe em PDF ou Word (.docx).</p>
+
+        <div class="field-group">
+          <span class="field-label">Modelo Visual do Currículo</span>
+          <div class="template-grid">
+            <button type="button" class="tpl-option selected" data-tpl="classic" onclick="setTemplate('classic')">Clássico</button>
+            <button type="button" class="tpl-option" data-tpl="modern" onclick="setTemplate('modern')">Moderno</button>
+            <button type="button" class="tpl-option" data-tpl="executive" onclick="setTemplate('executive')">Executivo</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Cor de Destaque</span>
+          <div class="color-row" id="color-swatches">
+            <button type="button" class="color-swatch selected" style="background:#1e3a8a;" data-hex="#1e3a8a" data-light="#eff6ff" onclick="setAccentColor('#1e3a8a','#eff6ff')" aria-label="Azul Marinho"></button>
+            <button type="button" class="color-swatch" style="background:#0f766e;" data-hex="#0f766e" data-light="#f0fdfa" onclick="setAccentColor('#0f766e','#f0fdfa')" aria-label="Verde Petróleo"></button>
+            <button type="button" class="color-swatch" style="background:#374151;" data-hex="#374151" data-light="#f3f4f6" onclick="setAccentColor('#374151','#f3f4f6')" aria-label="Grafite"></button>
+            <button type="button" class="color-swatch" style="background:#7c2d12;" data-hex="#7c2d12" data-light="#fff7ed" onclick="setAccentColor('#7c2d12','#fff7ed')" aria-label="Terracota"></button>
+            <button type="button" class="color-swatch" style="background:#4338ca;" data-hex="#4338ca" data-light="#eef2ff" onclick="setAccentColor('#4338ca','#eef2ff')" aria-label="Índigo"></button>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:18px;">
+          <span class="field-label">Baixar Currículo Pronto</span>
+          <div class="export-grid">
+            <button type="button" class="btn-export-pdf" id="btn-pdf-step6" onclick="downloadPDF()">
+              ⬇️ Baixar PDF (A4)
+            </button>
+            <button type="button" class="btn-export-word" id="btn-word-step6" onclick="exportToDocx()">
+              📄 Baixar Word (.docx)
+            </button>
+          </div>
+          <button type="button" class="btn-print-fallback" onclick="nativePrintPDF()">
+            🖨️ Imprimir / Salvar PDF pelo Navegador
+          </button>
+        </div>
+
+        <div class="step-nav-footer">
+          <button type="button" class="btn-nav-prev" onclick="goToStep(5)">← Voltar</button>
+          <button type="button" class="btn-nav-next" onclick="switchMobileView('preview')">👁️ Ver Folha A4 Inteira</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUNA 2: PRÉ-VISUALIZAÇÃO DA FOLHA A4 -->
+    <section id="preview-panel" class="preview-column panel-hidden-mobile">
+      <div class="preview-toolbar">
+        <div class="preview-toolbar-top">
+          <button type="button" class="btn-back-edit" onclick="switchMobileView('editor')">← Voltar e Editar</button>
+          <span class="a4-badge">Folha A4 (210 × 297 mm)</span>
+        </div>
+        <div class="export-grid">
+          <button type="button" class="btn-export-pdf" id="btn-pdf-top" onclick="downloadPDF()">
+            ⬇️ Baixar PDF
+          </button>
+          <button type="button" class="btn-export-word" id="btn-word-top" onclick="exportToDocx()">
+            📄 Baixar Word (.docx)
+          </button>
+        </div>
+      </div>
+
+      <div class="a4-viewport-box" id="a4-viewport-box">
+        <div id="a4-scale-box">
+          <div id="a4-sheet"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BARRA INFERIOR FIXA MOBILE -->
+  <nav class="mobile-bottom-bar" aria-label="Alternar visualização">
+    <button type="button" id="tab-mobile-editor" class="btn-bottom-tab active" onclick="switchMobileView('editor')">
+      ✏️ Preencher Dados
+    </button>
+    <button type="button" id="tab-mobile-preview" class="btn-bottom-tab" onclick="switchMobileView('preview')">
+      👁️ Visualizar Currículo
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'curriculo_facil_a4_v3';
+
+    function getDefaultState() {
+      return {
+        currentStep: 1,
+        template: 'classic',
+        accentColor: '#1e3a8a',
+        accentLight: '#eff6ff',
+        personal: {
+          fullName: '',
+          jobTitle: '',
+          cityState: '',
+          phone: '',
+          email: '',
+          portfolio: ''
+        },
+        summary: '',
+        experiences: [
+          { id: 1, role: '', company: '', startDate: '', endDate: '', current: false, description: '' }
+        ],
+        education: [
+          { id: 1, course: '', institution: '', startDate: '', endDate: '' }
+        ],
+        skills: [],
+        languages: [],
+        certifications: []
+      };
+    }
+
+    let state = getDefaultState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign(getDefaultState(), parsed);
+          state.personal = Object.assign(getDefaultState().personal, parsed.personal || {});
+          if (!Array.isArray(state.experiences) || state.experiences.length === 0) {
+            state.experiences = getDefaultState().experiences;
+          }
+          if (!Array.isArray(state.education) || state.education.length === 0) {
+            state.education = getDefaultState().education;
+          }
+          if (!Array.isArray(state.skills)) state.skills = [];
+          if (!Array.isArray(state.languages)) state.languages = [];
+          if (!Array.isArray(state.certifications)) state.certifications = [];
+        }
+      } catch (e) {
+        state = getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const el = document.getElementById('save-status-text');
+        if (el) {
+          el.innerHTML = `<span class="save-dot"></span><span>Salvo às ${hh}:${mm}</span>`;
+        }
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type) {
+      const el = document.getElementById('toast-banner');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'toast-banner show' + (type ? ' ' + type : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('show');
+      }, 3200);
+    }
+
+    function goToStep(stepNum) {
+      state.currentStep = stepNum;
+      for (let i = 1; i <= 6; i++) {
+        const pane = document.getElementById('step-' + i);
+        if (pane) pane.style.display = (i === stepNum) ? 'block' : 'none';
+      }
+      const tabs = document.querySelectorAll('.step-tab');
+      tabs.forEach(tab => {
+        const s = Number(tab.getAttribute('data-step'));
+        tab.classList.toggle('active', s === stepNum);
+        if (s === stepNum && tab.scrollIntoView) {
+          try {
+            tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          } catch (_) {}
+        }
+      });
+      const fill = document.getElementById('progress-fill');
+      if (fill) {
+        fill.style.width = ((stepNum / 6) * 100).toFixed(2) + '%';
+      }
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchMobileView(view) {
+      const editorPanel = document.getElementById('editor-panel');
+      const previewPanel = document.getElementById('preview-panel');
+      const tabEditor = document.getElementById('tab-mobile-editor');
+      const tabPreview = document.getElementById('tab-mobile-preview');
+
+      if (view === 'preview') {
+        editorPanel.classList.add('panel-hidden-mobile');
+        previewPanel.classList.remove('panel-hidden-mobile');
+        tabEditor.classList.remove('active');
+        tabPreview.classList.add('active');
+        renderCVPreview();
+        requestAnimationFrame(() => {
+          scaleA4Sheet();
+          setTimeout(scaleA4Sheet, 80);
+        });
+      } else {
+        previewPanel.classList.add('panel-hidden-mobile');
+        editorPanel.classList.remove('panel-hidden-mobile');
+        tabPreview.classList.remove('active');
+        tabEditor.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updatePersonal(key, val) {
+      state.personal[key] = val;
+      saveState();
+      renderCVPreview();
+    }
+
+    function updateSummary(val) {
+      state.summary = val;
+      saveState();
+      renderCVPreview();
+    }
+
+    const SUMMARY_PRESETS = [
+      'Profissional com experiência na área administrativa e financeira, atuação em contas a pagar e receber, conciliação bancária, controle de planilhas em Excel e suporte gerencial. Perfil organizado, analítico e focado na melhoria contínua de processos.',
+      'Profissional da área comercial e atendimento ao cliente com foco em prospecção, negociação consultiva, fidelização de carteira e superação de metas. Excelente comunicação interpessoal e visão orientada a resultados.',
+      'Desenvolvedor(a) e profissional de Tecnologia da Informação com sólida vivência em análise de sistemas, suporte técnico, banco de dados e desenvolvimento web. Facilidade para trabalho em equipe ágil e resolução de problemas.',
+      'Estudante dedicado(a) em busca de oportunidade de estágio ou posição júnior para aplicar conhecimentos acadêmicos na prática. Facilidade de aprendizado, proatividade, comprometimento e boa comunicação.'
+    ];
+
+    function applySummaryPreset(idx) {
+      const text = SUMMARY_PRESETS[idx] || '';
+      state.summary = text;
+      const area = document.getElementById('inp-summary');
+      if (area) area.value = text;
+      saveState();
+      renderCVPreview();
+      showToast('Modelo de resumo aplicado!', 'success');
+    }
+
+    function renderExperiencesForm() {
+      const container = document.getElementById('experiences-list');
+      if (!container) return;
+      container.innerHTML = state.experiences.map((exp, idx) => `
+        <div class="item-box">
+          <div class="item-box-header">
+            <span class="item-badge">Experiência ${idx + 1}</span>
+            ${state.experiences.length > 1 ? `<button type="button" class="btn-remove-item" onclick="removeExperience(${idx})">Remover</button>` : ''}
+          </div>
+          <div class="field-group">
+            <label class="field-label">Cargo / Função</label>
+            <input type="text" class="field-input" value="${escapeHtml(exp.role)}" placeholder="Ex: Assistente Administrativo" oninput="updateExperience(${idx}, 'role', this.value)" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Empresa</label>
+            <input type="text" class="field-input" value="${escapeHtml(exp.company)}" placeholder="Ex: Grupo Atlântico Ltda" oninput="updateExperience(${idx}, 'company', this.value)" />
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label">Início</label>
+              <input type="text" class="field-input" value="${escapeHtml(exp.startDate)}" placeholder="Ex: Jan/2022" oninput="updateExperience(${idx}, 'startDate', this.value)" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Término</label>
+              <input type="text" class="field-input" value="${exp.current ? 'Atual' : escapeHtml(exp.endDate)}" placeholder="Ex: Dez/2024" ${exp.current ? 'disabled' : ''} oninput="updateExperience(${idx}, 'endDate', this.value)" />
+            </div>
+          </div>
+          <label class="checkbox-row" style="margin-bottom:10px;">
+            <input type="checkbox" ${exp.current ? 'checked' : ''} onchange="toggleCurrentJob(${idx}, this.checked)" />
+            <span>Emprego atual</span>
+          </label>
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label">Principais Atividades e Resultados</label>
+            <textarea class="field-textarea" style="min-height:86px;" placeholder="• Gestão de fluxo de caixa e relatórios&#10;• Atendimento a clientes e fornecedores" oninput="updateExperience(${idx}, 'description', this.value)">${escapeHtml(exp.description)}</textarea>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addExperience() {
+      state.experiences.push({
+        id: Date.now(),
+        role: '',
+        company: '',
+        startDate: '',
+        endDate: '',
+        current: false,
+        description: ''
+      });
+      renderExperiencesForm();
+      saveState();
+      renderCVPreview();
+    }
+
+    function removeExperience(idx) {
+      state.experiences.splice(idx, 1);
+      renderExperiencesForm();
+      saveState();
+      renderCVPreview();
+    }
+
+    function updateExperience(idx, key, val) {
+      if (!state.experiences[idx]) return;
+      state.experiences[idx][key] = val;
+      saveState();
+      renderCVPreview();
+    }
+
+    function toggleCurrentJob(idx, checked) {
+      if (!state.experiences[idx]) return;
+      state.experiences[idx].current = checked;
+      if (checked) state.experiences[idx].endDate = '';
+      renderExperiencesForm();
+      saveState();
+      renderCVPreview();
+    }
+
+    function renderEducationForm() {
+      const container = document.getElementById('education-list');
+      if (!container) return;
+      container.innerHTML = state.education.map((edu, idx) => `
+        <div class="item-box">
+          <div class="item-box-header">
+            <span class="item-badge">Formação ${idx + 1}</span>
+            ${state.education.length > 1 ? `<button type="button" class="btn-remove-item" onclick="removeEducation(${idx})">Remover</button>` : ''}
+          </div>
+          <div class="field-group">
+            <label class="field-label">Curso / Grau</label>
+            <input type="text" class="field-input" value="${escapeHtml(edu.course)}" placeholder="Ex: Bacharelado em Administração" oninput="updateEducation(${idx}, 'course', this.value)" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Instituição de Ensino</label>
+            <input type="text" class="field-input" value="${escapeHtml(edu.institution)}" placeholder="Ex: Universidade Federal do Rio de Janeiro" oninput="updateEducation(${idx}, 'institution', this.value)" />
+          </div>
+          <div class="grid-2">
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label">Ano de Início</label>
+              <input type="text" class="field-input" value="${escapeHtml(edu.startDate)}" placeholder="Ex: 2020" oninput="updateEducation(${idx}, 'startDate', this.value)" />
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label">Conclusão (ou Previsão)</label>
+              <input type="text" class="field-input" value="${escapeHtml(edu.endDate)}" placeholder="Ex: 2024" oninput="updateEducation(${idx}, 'endDate', this.value)" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addEducation() {
+      state.education.push({
+        id: Date.now(),
+        course: '',
+        institution: '',
+        startDate: '',
+        endDate: ''
+      });
+      renderEducationForm();
+      saveState();
+      renderCVPreview();
+    }
+
+    function removeEducation(idx) {
+      state.education.splice(idx, 1);
+      renderEducationForm();
+      saveState();
+      renderCVPreview();
+    }
+
+    function updateEducation(idx, key, val) {
+      if (!state.education[idx]) return;
+      state.education[idx][key] = val;
+      saveState();
+      renderCVPreview();
+    }
+
+    function renderSkillsList() {
+      const wrap = document.getElementById('skills-tags');
+      if (!wrap) return;
+      wrap.innerHTML = state.skills.map((skill, idx) => `
+        <span class="skill-tag">
+          <span>${escapeHtml(skill)}</span>
+          <button type="button" onclick="removeSkill(${idx})" aria-label="Remover ${escapeHtml(skill)}">×</button>
+        </span>
+      `).join('');
+    }
+
+    function addSkill() {
+      const inp = document.getElementById('inp-new-skill');
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val) return;
+      state.skills.push(val);
+      inp.value = '';
+      renderSkillsList();
+      saveState();
+      renderCVPreview();
+    }
+
+    function removeSkill(idx) {
+      state.skills.splice(idx, 1);
+      renderSkillsList();
+      saveState();
+      renderCVPreview();
+    }
+
+    function renderLanguagesList() {
+      const wrap = document.getElementById('languages-list');
+      if (!wrap) return;
+      wrap.innerHTML = state.languages.map((lang, idx) => `
+        <div class="list-row-item">
+          <span><strong>${escapeHtml(lang.name)}</strong> — ${escapeHtml(lang.level)}</span>
+          <button type="button" class="btn-remove-item" onclick="removeLanguage(${idx})">Remover</button>
+        </div>
+      `).join('');
+    }
+
+    function addLanguage() {
+      const inp = document.getElementById('inp-new-lang');
+      const sel = document.getElementById('sel-lang-level');
+      if (!inp || !sel) return;
+      const name = inp.value.trim();
+      if (!name) return;
+      state.languages.push({ name, level: sel.value });
+      inp.value = '';
+      renderLanguagesList();
+      saveState();
+      renderCVPreview();
+    }
+
+    function removeLanguage(idx) {
+      state.languages.splice(idx, 1);
+      renderLanguagesList();
+      saveState();
+      renderCVPreview();
+    }
+
+    function renderCertificationsList() {
+      const wrap = document.getElementById('certifications-list');
+      if (!wrap) return;
+      wrap.innerHTML = state.certifications.map((cert, idx) => `
+        <div class="list-row-item">
+          <span>${escapeHtml(cert)}</span>
+          <button type="button" class="btn-remove-item" onclick="removeCertification(${idx})">Remover</button>
+        </div>
+      `).join('');
+    }
+
+    function addCertification() {
+      const inp = document.getElementById('inp-new-cert');
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val) return;
+      state.certifications.push(val);
+      inp.value = '';
+      renderCertificationsList();
+      saveState();
+      renderCVPreview();
+    }
+
+    function removeCertification(idx) {
+      state.certifications.splice(idx, 1);
+      renderCertificationsList();
+      saveState();
+      renderCVPreview();
+    }
+
+    function setTemplate(tpl) {
+      state.template = tpl;
+      document.querySelectorAll('.tpl-option').forEach(btn => {
+        btn.classList.toggle('selected', btn.getAttribute('data-tpl') === tpl);
+      });
+      saveState();
+      renderCVPreview();
+    }
+
+    function setAccentColor(hex, lightHex) {
+      state.accentColor = hex;
+      state.accentLight = lightHex;
+      document.querySelectorAll('.color-swatch').forEach(btn => {
+        btn.classList.toggle('selected', btn.getAttribute('data-hex') === hex);
+      });
+      saveState();
+      renderCVPreview();
+    }
+
+    function renderCVPreview() {
+      const sheet = document.getElementById('a4-sheet');
+      if (!sheet) return;
+
+      sheet.style.setProperty('--cv-accent', state.accentColor);
+      sheet.style.setProperty('--cv-accent-light', state.accentLight);
+
+      const p = state.personal;
+      const fullName = escapeHtml(p.fullName.trim() || 'Seu Nome Completo');
+      const jobTitle = escapeHtml(p.jobTitle.trim() || 'Cargo Pretendido ou Objetivo Profissional');
+
+      const contactParts = [
+        p.cityState.trim(),
+        p.phone.trim(),
+        p.email.trim(),
+        p.portfolio.trim()
+      ].filter(Boolean).map(escapeHtml);
+
+      const contactsHtml = contactParts.length > 0
+        ? contactParts.join(' &nbsp;•&nbsp; ')
+        : 'Cidade, UF &nbsp;•&nbsp; (00) 00000-0000 &nbsp;•&nbsp; seuemail@exemplo.com';
+
+      const headerClass = state.template === 'modern'
+        ? 'cv-header-modern'
+        : state.template === 'executive'
+          ? 'cv-header-executive'
+          : 'cv-header-classic';
+
+      const secTitleClass = state.template === 'modern' ? 'cv-sec-title modern-bg' : 'cv-sec-title';
+
+      let html = `
+        <div class="${headerClass}">
+          <div class="cv-name">${fullName}</div>
+          <div class="cv-role">${jobTitle}</div>
+          <div class="cv-contacts">${contactsHtml}</div>
+        </div>
+      `;
+
+      if (state.summary.trim()) {
+        html += `
+          <div class="cv-section">
+            <div class="${secTitleClass}">Resumo Profissional</div>
+            <div class="cv-summary-text">${escapeHtml(state.summary.trim())}</div>
+          </div>
+        `;
+      }
+
+      const validExps = state.experiences.filter(e => e.role.trim() || e.company.trim() || e.description.trim());
+      if (validExps.length > 0) {
+        html += `<div class="cv-section"><div class="${secTitleClass}">Experiência Profissional</div>`;
+        validExps.forEach(exp => {
+          const endStr = exp.current ? 'Atual' : exp.endDate.trim();
+          const period = [exp.startDate.trim(), endStr].filter(Boolean).join(' – ');
+          html += `
+            <div class="cv-exp-item">
+              <div class="cv-exp-top">
+                <div class="cv-exp-role">${escapeHtml(exp.role.trim() || 'Cargo')}</div>
+                ${period ? `<div class="cv-exp-date">${escapeHtml(period)}</div>` : ''}
+              </div>
+              ${exp.company.trim() ? `<div class="cv-exp-company">${escapeHtml(exp.company.trim())}</div>` : ''}
+              ${exp.description.trim() ? `<div class="cv-exp-desc">${escapeHtml(exp.description.trim())}</div>` : ''}
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      const validEdus = state.education.filter(e => e.course.trim() || e.institution.trim());
+      if (validEdus.length > 0) {
+        html += `<div class="cv-section"><div class="${secTitleClass}">Formação Acadêmica</div>`;
+        validEdus.forEach(edu => {
+          const period = [edu.startDate.trim(), edu.endDate.trim()].filter(Boolean).join(' – ');
+          html += `
+            <div class="cv-edu-item">
+              <div class="cv-exp-top">
+                <div class="cv-exp-role">${escapeHtml(edu.course.trim() || 'Curso')}</div>
+                ${period ? `<div class="cv-exp-date">${escapeHtml(period)}</div>` : ''}
+              </div>
+              ${edu.institution.trim() ? `<div class="cv-exp-desc">${escapeHtml(edu.institution.trim())}</div>` : ''}
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      if (state.skills.length > 0) {
+        html += `
+          <div class="cv-section">
+            <div class="${secTitleClass}">Competências e Habilidades</div>
+            <div class="cv-skills-list">
+              ${state.skills.map(s => `<span class="cv-skill-pill">${escapeHtml(s)}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const hasLangs = state.languages.length > 0;
+      const hasCerts = state.certifications.length > 0;
+      if (hasLangs || hasCerts) {
+        html += `<div class="${(hasLangs && hasCerts) ? 'cv-two-cols' : ''}">`;
+        if (hasLangs) {
+          html += `
+            <div class="cv-section">
+              <div class="${secTitleClass}">Idiomas</div>
+              <ul class="cv-bullet-list">
+                ${state.languages.map(l => `<li><strong>${escapeHtml(l.name)}:</strong> ${escapeHtml(l.level)}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }
+        if (hasCerts) {
+          html += `
+            <div class="cv-section">
+              <div class="${secTitleClass}">Cursos e Certificações</div>
+              <ul class="cv-bullet-list">
+                ${state.certifications.map(c => `<li>${escapeHtml(c)}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }
+        html += `</div>`;
+      }
+
+      sheet.innerHTML = html;
+      requestAnimationFrame(scaleA4Sheet);
+    }
+
+    function scaleA4Sheet() {
+      const viewport = document.getElementById('a4-viewport-box');
+      const scaleBox = document.getElementById('a4-scale-box');
+      const sheet = document.getElementById('a4-sheet');
+      if (!viewport || !scaleBox || !sheet) return;
+
+      const viewportRect = viewport.getBoundingClientRect();
+      if (viewportRect.width <= 0) return;
+
+      const styles = window.getComputedStyle(viewport);
+      const padH = (parseFloat(styles.paddingLeft) || 10) + (parseFloat(styles.paddingRight) || 10);
+      const availableWidth = Math.max(220, viewportRect.width - padH);
+      const sheetWidth = 794;
+      const scale = Math.min(1, availableWidth / sheetWidth);
+
+      sheet.style.transform = `scale(${scale})`;
+      const actualHeight = Math.max(1123, sheet.offsetHeight);
+
+      scaleBox.style.width = Math.floor(sheetWidth * scale) + 'px';
+      scaleBox.style.height = Math.ceil(actualHeight * scale) + 'px';
+    }
+
+    function getSafeBaseFileName() {
+      const rawName = (state.personal.fullName || '').trim() || 'Profissional';
+      const normalized = rawName
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9\s_-]/g, '')
+        .trim()
+        .replace(/\s+/g, '_');
+      return 'Curriculo_' + (normalized || 'Profissional');
+    }
+
+    function downloadPDF() {
+      renderCVPreview();
+      const sheet = document.getElementById('a4-sheet');
+      const fileName = getSafeBaseFileName() + '.pdf';
+
+      if (typeof window.html2pdf === 'undefined') {
+        showToast('Abrindo impressão nativa do navegador para salvar PDF...', 'info');
+        nativePrintPDF();
+        return;
+      }
+
+      const btns = [
+        document.getElementById('btn-pdf-top'),
+        document.getElementById('btn-pdf-step6')
+      ].filter(Boolean);
+
+      btns.forEach(b => {
+        b.disabled = true;
+        b.dataset.orig = b.innerHTML;
+        b.innerHTML = 'Gerando PDF...';
+      });
+
+      showToast('Gerando PDF em formato A4...', 'info');
+
+      const clone = sheet.cloneNode(true);
+      clone.style.position = 'static';
+      clone.style.transform = 'none';
+      clone.style.width = '794px';
+      clone.style.minHeight = '1123px';
+      clone.style.margin = '0';
+      clone.style.boxShadow = 'none';
+
+      const holder = document.createElement('div');
+      holder.style.position = 'fixed';
+      holder.style.left = '-9999px';
+      holder.style.top = '0';
+      holder.style.width = '794px';
+      holder.appendChild(clone);
+      document.body.appendChild(holder);
+
+      const opt = {
+        margin: 0,
+        filename: fileName,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, width: 794, windowWidth: 794 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      window.html2pdf()
+        .set(opt)
+        .from(clone)
+        .save()
+        .then(() => {
+          showToast(`PDF "${fileName}" baixado com sucesso!`, 'success');
+        })
+        .catch(() => {
+          showToast('Usando impressão nativa do navegador para gerar o PDF...', 'info');
+          nativePrintPDF();
+        })
+        .finally(() => {
+          if (holder.parentNode) document.body.removeChild(holder);
+          btns.forEach(b => {
+            b.disabled = false;
+            if (b.dataset.orig) b.innerHTML = b.dataset.orig;
+          });
+        });
+    }
+
+    function nativePrintPDF() {
+      renderCVPreview();
+      setTimeout(() => {
+        window.print();
+      }, 120);
+    }
+
+    const CRC32_TABLE = (() => {
+      const table = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        table[i] = c >>> 0;
+      }
+      return table;
+    })();
+
+    function computeCrc32(bytes) {
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) {
+        crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function encodeUtf8(str) {
+      if (typeof TextEncoder !== 'undefined') {
+        return new TextEncoder().encode(str);
+      }
+      const utf8 = unescape(encodeURIComponent(str));
+      const arr = new Uint8Array(utf8.length);
+      for (let i = 0; i < utf8.length; i++) {
+        arr[i] = utf8.charCodeAt(i);
+      }
+      return arr;
+    }
+
+    function createZipBlob(files) {
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+      const dosTime = 0x0000;
+      const dosDate = 0x5821;
+
+      files.forEach(file => {
+        const nameBytes = encodeUtf8(file.name);
+        const dataBytes = file.data;
+        const crc = computeCrc32(dataBytes);
+        const size = dataBytes.length;
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lView = new DataView(localHeader.buffer);
+        lView.setUint32(0, 0x04034b50, true);
+        lView.setUint16(4, 20, true);
+        lView.setUint16(6, 0x0800, true);
+        lView.setUint16(8, 0, true);
+        lView.setUint16(10, dosTime, true);
+        lView.setUint16(12, dosDate, true);
+        lView.setUint32(14, crc, true);
+        lView.setUint32(18, size, true);
+        lView.setUint32(22, size, true);
+        lView.setUint16(26, nameBytes.length, true);
+        lView.setUint16(28, 0, true);
+        localHeader.set(nameBytes, 30);
+
+        localParts.push(localHeader, dataBytes);
+
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cView = new DataView(centralHeader.buffer);
+        cView.setUint32(0, 0x02014b50, true);
+        cView.setUint16(4, 20, true);
+        cView.setUint16(6, 20, true);
+        cView.setUint16(8, 0x0800, true);
+        cView.setUint16(10, 0, true);
+        cView.setUint16(12, dosTime, true);
+        cView.setUint16(14, dosDate, true);
+        cView.setUint32(16, crc, true);
+        cView.setUint32(20, size, true);
+        cView.setUint32(24, size, true);
+        cView.setUint16(28, nameBytes.length, true);
+        cView.setUint16(30, 0, true);
+        cView.setUint16(32, 0, true);
+        cView.setUint16(34, 0, true);
+        cView.setUint16(36, 0, true);
+        cView.setUint32(38, 0, true);
+        cView.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+
+        centralParts.push(centralHeader);
+        offset += localHeader.length + size;
+      });
+
+      const centralDirOffset = offset;
+      let centralDirSize = 0;
+      centralParts.forEach(p => { centralDirSize += p.length; });
+
+      const eocd = new Uint8Array(22);
+      const eView = new DataView(eocd.buffer);
+      eView.setUint32(0, 0x06054b50, true);
+      eView.setUint16(4, 0, true);
+      eView.setUint16(6, 0, true);
+      eView.setUint16(8, files.length, true);
+      eView.setUint16(10, files.length, true);
+      eView.setUint32(12, centralDirSize, true);
+      eView.setUint32(16, centralDirOffset, true);
+      eView.setUint16(20, 0, true);
+
+      return new Blob([...localParts, ...centralParts, eocd], {
+        type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      });
+    }
+
+    function escapeXml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function buildDocxDocumentXml() {
+      const accentHex = (state.accentColor || '#1e3a8a').replace('#', '').toUpperCase();
+      const tpl = state.template || 'classic';
+      const fontName = tpl === 'executive' ? 'Georgia' : 'Calibri';
+      const isExec = tpl === 'executive';
+
+      const p = state.personal;
+      const fullName = escapeXml((p.fullName || '').trim() || 'Seu Nome Completo');
+      const jobTitle = escapeXml((p.jobTitle || '').trim() || 'Cargo Pretendido ou Objetivo Profissional');
+
+      const contactsList = [
+        (p.cityState || '').trim(),
+        (p.phone || '').trim(),
+        (p.email || '').trim(),
+        (p.portfolio || '').trim()
+      ].filter(Boolean);
+
+      const contactsText = escapeXml(
+        contactsList.length > 0
+          ? contactsList.join('  •  ')
+          : 'Cidade, UF  •  (00) 00000-0000  •  seuemail@exemplo.com'
+      );
+
+      const makePara = (runsXml, opts = {}) => {
+        const before = opts.before !== undefined ? opts.before : 0;
+        const after = opts.after !== undefined ? opts.after : 80;
+        const line = opts.line !== undefined ? opts.line : 264;
+        const align = opts.align ? `<w:jc w:val="${opts.align}"/>` : '';
+        const borderBottom = opts.borderBottom
+          ? `<w:pBdr><w:bottom w:val="single" w:sz="${opts.borderBottom.sz || 8}" w:space="4" w:color="${opts.borderBottom.color || accentHex}"/></w:pBdr>`
+          : '';
+        const borderTop = opts.borderTop
+          ? `<w:pBdr><w:top w:val="single" w:sz="12" w:space="4" w:color="${accentHex}"/><w:bottom w:val="single" w:sz="8" w:space="4" w:color="${accentHex}"/></w:pBdr>`
+          : '';
+        return `<w:p><w:pPr>${align}${borderTop || borderBottom}<w:spacing w:before="${before}" w:after="${after}" w:line="${line}" w:lineRule="auto"/></w:pPr>${runsXml}</w:p>`;
+      };
+
+      const makeRun = (text, opts = {}) => {
+        const bold = opts.bold ? '<w:b/>' : '';
+        const color = opts.color ? `<w:color w:val="${opts.color}"/>` : '<w:color w:val="1F2937"/>';
+        const sizeHalfPt = opts.size ? opts.size * 2 : 20;
+        const fName = opts.font || fontName;
+        return `<w:r><w:rPr><w:rFonts w:ascii="${fName}" w:hAnsi="${fName}" w:cs="${fName}"/>${bold}${color}<w:sz w:val="${sizeHalfPt}"/><w:szCs w:val="${sizeHalfPt}"/></w:rPr><w:t xml:space="preserve">${text}</w:t></w:r>`;
+      };
+
+      const makeSectionTitle = (title) => {
+        return makePara(
+          makeRun(escapeXml(title.toUpperCase()), { bold: true, color: accentHex, size: 11, font: 'Calibri' }),
+          {
+            before: 180,
+            after: 80,
+            borderBottom: { sz: 6, color: isExec ? accentHex : 'CBD5E1' }
+          }
+        );
+      };
+
+      let bodyXml = '';
+
+      bodyXml += makePara(
+        makeRun(fullName, { bold: true, color: '111827', size: 20 }),
+        { before: 0, after: 40, align: isExec ? 'center' : undefined }
+      );
+      bodyXml += makePara(
+        makeRun(jobTitle, { bold: true, color: accentHex, size: 12 }),
+        { before: 0, after: 60, align: isExec ? 'center' : undefined }
+      );
+      bodyXml += makePara(
+        makeRun(contactsText, { color: '4B5563', size: 9.5, font: 'Calibri' }),
+        {
+          before: 0,
+          after: 160,
+          align: isExec ? 'center' : undefined,
+          borderTop: isExec,
+          borderBottom: !isExec ? { sz: 12, color: accentHex } : undefined
+        }
+      );
+
+      if ((state.summary || '').trim()) {
+        bodyXml += makeSectionTitle('Resumo Profissional');
+        const lines = state.summary.trim().split('\n');
+        lines.forEach((line, idx) => {
+          bodyXml += makePara(
+            makeRun(escapeXml(line.trim()), { color: '374151', size: 10 }),
+            { before: 0, after: idx === lines.length - 1 ? 120 : 50 }
+          );
+        });
+      }
+
+      const validExps = state.experiences.filter(e => e.role.trim() || e.company.trim() || e.description.trim());
+      if (validExps.length > 0) {
+        bodyXml += makeSectionTitle('Experiência Profissional');
+        validExps.forEach(exp => {
+          const period = [exp.startDate.trim(), exp.current ? 'Atual' : exp.endDate.trim()].filter(Boolean).join(' – ');
+          let titleRuns = makeRun(escapeXml(exp.role.trim() || 'Cargo'), { bold: true, color: '111827', size: 10.5 });
+          if (period) {
+            titleRuns += makeRun(escapeXml(`   (${period})`), { bold: true, color: '4B5563', size: 9, font: 'Calibri' });
+          }
+          bodyXml += makePara(titleRuns, { before: 80, after: 20 });
+
+          if (exp.company.trim()) {
+            bodyXml += makePara(
+              makeRun(escapeXml(exp.company.trim()), { bold: true, color: accentHex, size: 9.5 }),
+              { before: 0, after: 40 }
+            );
+          }
+
+          const descLines = (exp.description || '').split('\n').map(l => l.trim()).filter(Boolean);
+          descLines.forEach((rawLine, idx) => {
+            const clean = rawLine.replace(/^[•\-*]\s*/, '');
+            bodyXml += makePara(
+              makeRun(escapeXml(`•  ${clean}`), { color: '374151', size: 9.5 }),
+              { before: 0, after: idx === descLines.length - 1 ? 110 : 35 }
+            );
+          });
+        });
+      }
+
+      const validEdus = state.education.filter(e => e.course.trim() || e.institution.trim());
+      if (validEdus.length > 0) {
+        bodyXml += makeSectionTitle('Formação Acadêmica');
+        validEdus.forEach(edu => {
+          const period = [edu.startDate.trim(), edu.endDate.trim()].filter(Boolean).join(' – ');
+          let courseRuns = makeRun(escapeXml(edu.course.trim() || 'Curso'), { bold: true, color: '111827', size: 10 });
+          if (period) {
+            courseRuns += makeRun(escapeXml(`   —   ${period}`), { bold: true, color: '4B5563', size: 9, font: 'Calibri' });
+          }
+          bodyXml += makePara(courseRuns, { before: 60, after: 20 });
+
+          if (edu.institution.trim()) {
+            bodyXml += makePara(
+              makeRun(escapeXml(edu.institution.trim()), { color: '374151', size: 9.5 }),
+              { before: 0, after: 80 }
+            );
+          }
+        });
+      }
+
+      if (state.skills.length > 0) {
+        bodyXml += makeSectionTitle('Competências e Habilidades');
+        bodyXml += makePara(
+          makeRun(escapeXml(state.skills.join('   •   ')), { color: '1F2937', size: 9.5 }),
+          { before: 0, after: 120 }
+        );
+      }
+
+      if (state.languages.length > 0) {
+        bodyXml += makeSectionTitle('Idiomas');
+        state.languages.forEach((l, idx) => {
+          const runs =
+            makeRun(escapeXml(`•  ${l.name}: `), { bold: true, color: '111827', size: 9.5 }) +
+            makeRun(escapeXml(l.level), { color: '374151', size: 9.5 });
+          bodyXml += makePara(runs, { before: 0, after: idx === state.languages.length - 1 ? 110 : 40 });
+        });
+      }
+
+      if (state.certifications.length > 0) {
+        bodyXml += makeSectionTitle('Cursos e Certificações');
+        state.certifications.forEach((c, idx) => {
+          bodyXml += makePara(
+            makeRun(escapeXml(`•  ${c}`), { color: '374151', size: 9.5 }),
+            { before: 0, after: idx === state.certifications.length - 1 ? 80 : 40 }
+          );
+        });
+      }
+
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    ${bodyXml}
+    <w:sectPr>
+      <w:pgSz w:w="11906" w:h="16838"/>
+      <w:pgMar w:top="850" w:right="960" w:bottom="850" w:left="960" w:header="708" w:footer="708" w:gutter="0"/>
+    </w:sectPr>
+  </w:body>
+</w:document>`;
+    }
+
+    function exportToDocx() {
+      const fileName = getSafeBaseFileName() + '.docx';
+      const btns = [
+        document.getElementById('btn-word-top'),
+        document.getElementById('btn-word-step6')
+      ].filter(Boolean);
+
+      btns.forEach(b => {
+        b.disabled = true;
+        b.dataset.orig = b.innerHTML;
+        b.innerHTML = 'Gerando Word...';
+      });
+
+      try {
+        const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>`;
+
+        const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+        const documentXml = buildDocxDocumentXml();
+
+        const docxBlob = createZipBlob([
+          { name: '[Content_Types].xml', data: encodeUtf8(contentTypesXml) },
+          { name: '_rels/.rels', data: encodeUtf8(relsXml) },
+          { name: 'word/document.xml', data: encodeUtf8(documentXml) }
+        ]);
+
+        const triggerAnchor = (url) => {
+          const a = document.createElement('a');
+          a.style.display = 'none';
+          a.href = url;
+          a.setAttribute('download', fileName);
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => {
+            if (a.parentNode) document.body.removeChild(a);
+          }, 600);
+        };
+
+        const isWebView = /wv|WebView|Android.*Version\/[\d.]+/i.test(navigator.userAgent || '');
+
+        if (!isWebView && window.URL && typeof window.URL.createObjectURL === 'function') {
+          const blobUrl = window.URL.createObjectURL(docxBlob);
+          triggerAnchor(blobUrl);
+          setTimeout(() => window.URL.revokeObjectURL(blobUrl), 3500);
+          showToast(`Word "${fileName}" baixado! Compatível com Google Docs.`, 'success');
+        } else {
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            if (reader.result) {
+              triggerAnchor(reader.result);
+              showToast(`Word "${fileName}" baixado! Compatível com Google Docs.`, 'success');
+            }
+          };
+          reader.readAsDataURL(docxBlob);
+        }
+      } catch (err) {
+        showToast('Erro ao gerar o arquivo Word (.docx).', 'error');
+      } finally {
+        btns.forEach(b => {
+          b.disabled = false;
+          if (b.dataset.orig) b.innerHTML = b.dataset.orig;
+        });
+      }
+    }
+
+    function fillExampleData() {
+      state.personal = {
+        fullName: 'Mariana Oliveira Santos',
+        jobTitle: 'Analista Administrativo e Financeiro',
+        cityState: 'Rio de Janeiro, RJ',
+        phone: '(21) 99845-3210',
+        email: 'mariana.santos@email.com',
+        portfolio: 'linkedin.com/in/marianasantos'
+      };
+      state.summary = 'Profissional com mais de 5 anos de experiência na área administrativa e financeira, com sólida atuação em contas a pagar e receber, conciliação bancária, controle de indicadores em Excel e negociação com fornecedores. Perfil analítico, organizado e focado na otimização de processos internos.';
+      state.experiences = [
+        {
+          id: 101,
+          role: 'Analista Administrativo Pleno',
+          company: 'Grupo Atlântico Logística S.A.',
+          startDate: 'Mar/2022',
+          endDate: '',
+          current: true,
+          description: '• Gestão do fluxo de caixa diário, contas a pagar/receber e conciliação bancária.\n• Elaboração de relatórios gerenciais mensais em Excel e Power BI para a diretoria.\n• Redução de 18% nos custos operacionais por meio da renegociação de contratos com fornecedores.'
+        },
+        {
+          id: 102,
+          role: 'Assistente Administrativo',
+          company: 'Comercial Nova Era Ltda',
+          startDate: 'Jan/2020',
+          endDate: 'Fev/2022',
+          current: false,
+          description: '• Emissão de notas fiscais eletrônicas (NF-e), controle de estoque e faturamento.\n• Suporte direto às equipes comercial e de recursos humanos no controle de ponto e benefícios.'
+        }
+      ];
+      state.education = [
+        {
+          id: 201,
+          course: 'Bacharelado em Administração de Empresas',
+          institution: 'Universidade do Estado do Rio de Janeiro (UERJ)',
+          startDate: '2018',
+          endDate: '2022'
+        },
+        {
+          id: 202,
+          course: 'Técnico em Contabilidade',
+          institution: 'SENAC RJ',
+          startDate: '2016',
+          endDate: '2017'
+        }
+      ];
+      state.skills = [
+        'Excel Avançado',
+        'Power BI',
+        'Contas a Pagar e Receber',
+        'Conciliação Bancária',
+        'Sistema SAP / ERP',
+        'Negociação com Fornecedores',
+        'Organização e Liderança'
+      ];
+      state.languages = [
+        { name: 'Português', level: 'Fluente / Nativo' },
+        { name: 'Inglês', level: 'Intermediário' }
+      ];
+      state.certifications = [
+        'Excel Avançado e Dashboards — Fundação Bradesco (40h)',
+        'Gestão Financeira para Pequenas e Médias Empresas — SEBRAE (20h)'
+      ];
+
+      syncAllInputsFromState();
+      saveState();
+      renderCVPreview();
+      showToast('Currículo de exemplo preenchido!', 'success');
+    }
+
+    function openClearModal() {
+      const modal = document.getElementById('clear-modal');
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeClearModal() {
+      const modal = document.getElementById('clear-modal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function confirmClearAll() {
+      closeClearModal();
+      const stepKeep = state.currentStep;
+      state = getDefaultState();
+      state.currentStep = stepKeep;
+      syncAllInputsFromState();
+      saveState();
+      renderCVPreview();
+      showToast('Todos os campos foram limpos.', 'info');
+    }
+
+    function syncAllInputsFromState() {
+      document.getElementById('inp-fullName').value = state.personal.fullName || '';
+      document.getElementById('inp-jobTitle').value = state.personal.jobTitle || '';
+      document.getElementById('inp-cityState').value = state.personal.cityState || '';
+      document.getElementById('inp-phone').value = state.personal.phone || '';
+      document.getElementById('inp-email').value = state.personal.email || '';
+      document.getElementById('inp-portfolio').value = state.personal.portfolio || '';
+      document.getElementById('inp-summary').value = state.summary || '';
+
+      renderExperiencesForm();
+      renderEducationForm();
+      renderSkillsList();
+      renderLanguagesList();
+      renderCertificationsList();
+
+      setTemplate(state.template || 'classic');
+      setAccentColor(state.accentColor || '#1e3a8a', state.accentLight || '#eff6ff');
+    }
+
+    function initApp() {
+      try {
+        loadState();
+        syncAllInputsFromState();
+        goToStep(state.currentStep || 1);
+        renderCVPreview();
+
+        const viewport = document.getElementById('a4-viewport-box');
+        if (viewport && typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(() => scaleA4Sheet());
+          ro.observe(viewport);
+        }
+        window.addEventListener('resize', scaleA4Sheet);
+        window.addEventListener('orientationchange', () => setTimeout(scaleA4Sheet, 150));
+      } catch (err) {}
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
